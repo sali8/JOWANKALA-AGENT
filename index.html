@@ -4,32 +4,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دستیار هوشمند ژوان کالا</title>
+<title>دستیار ژوان کالا | JOWANKALA</title>
 <style>
-body{font-family:Tahoma,sans-serif;background:#111;color:#fff;padding:20px;max-width:750px;margin:auto}
-h1{color:#d6b36a;text-align:center}
-input,textarea,button{box-sizing:border-box;width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #555;font-family:Tahoma}
-input,textarea{background:#222;color:white}
-button{background:#b9954c;color:#111;font-weight:bold;cursor:pointer}
-#output{background:#202020;white-space:pre-wrap;min-height:180px;padding:15px;border-radius:8px;line-height:2}
+*{box-sizing:border-box}
+body{font-family:Tahoma,sans-serif;background:#111;color:#fff;padding:18px;max-width:800px;margin:auto;line-height:2}
+h1{text-align:center;color:#d6b36a}
+h2{color:#d6b36a;font-size:19px}
+input,textarea,select,button{width:100%;padding:13px;margin:7px 0;border-radius:9px;border:1px solid #555;font-family:Tahoma;font-size:14px}
+input,textarea,select{background:#222;color:white}
+textarea{min-height:100px}
+button{background:#c5a15b;color:#111;font-weight:bold;cursor:pointer;border:0}
+button.secondary{background:#333;color:white;border:1px solid #777}
+#output{background:#202020;white-space:pre-wrap;padding:16px;border-radius:10px;line-height:2;min-height:180px}
+.note{color:#bbb;font-size:12px}
 </style>
 </head>
 <body>
+
 <h1>🤖 دستیار هوشمند ژوان کالا</h1>
-<p style="text-align:center">تولید کپشن و تبلیغات لوازم خانگی</p>
+<p style="text-align:center">مدیریت محتوای تبلیغاتی | JOWANKALA</p>
+
+<h2>📦 مشخصات محصول</h2>
 
 <input id="product" placeholder="نام محصول؛ مثال: تلویزیون ال‌جی">
 <input id="model" placeholder="مدل دقیق محصول">
-<input id="size" placeholder="سایز یا ظرفیت؛ مثال: ۶۵ اینچ">
-<textarea id="features" placeholder="مشخصات واقعی محصول را وارد کنید"></textarea>
-<input id="price" placeholder="قیمت (اختیاری)">
+<input id="size" placeholder="سایز یا ظرفیت">
+<textarea id="features" placeholder="مشخصات فنی واقعی محصول را وارد کنید"></textarea>
+<input id="price" placeholder="قیمت محصول (اختیاری)">
 <input id="link" placeholder="لینک محصول در سایت (اختیاری)">
 
-<button onclick="generate()">✨ تولید کپشن تبلیغاتی</button>
+<h2>📱 انتخاب شبکه اجتماعی</h2>
+<select id="platform">
+<option value="instagram">اینستاگرام</option>
+<option value="telegram">تلگرام</option>
+<option value="eitaa">ایتا</option>
+<option value="bale">بله</option>
+<option value="rubika">روبیکا</option>
+</select>
 
-<h3>متن آماده انتشار:</h3>
-<div id="output">مشخصات محصول را وارد کنید و دکمه تولید کپشن را بزنید.</div>
+<h2>✨ سبک تبلیغ</h2>
+<select id="style">
+<option value="luxury">لوکس و حرفه‌ای</option>
+<option value="sales">فروش‌محور و ترغیب‌کننده</option>
+<option value="short">کوتاه و جذاب</option>
+</select>
+
+<button onclick="generate()">✨ تولید متن تبلیغاتی</button>
+
+<h2>📝 متن آماده انتشار</h2>
+<div id="output">اطلاعات محصول را وارد کنید و دکمه تولید را بزنید.</div>
+
 <button onclick="copyText()">📋 کپی متن</button>
+<button class="secondary" onclick="clearForm()">🗑️ پاک کردن اطلاعات</button>
+
+<p class="note">
+ژوان کالا | JOWANKALA<br>
+وب‌سایت: jowankala.com<br>
+این نسخه از قالب‌های آماده استفاده می‌کند و هنوز به هوش مصنوعی آنلاین متصل نیست.
+</p>
 
 <script>
 function generate(){
@@ -39,38 +71,82 @@ const size=document.getElementById('size').value.trim();
 const features=document.getElementById('features').value.trim();
 const price=document.getElementById('price').value.trim();
 const link=document.getElementById('link').value.trim();
+const platform=document.getElementById('platform').value;
+const style=document.getElementById('style').value;
 
 if(!product){alert('نام محصول را وارد کنید');return;}
 
-let text=`✨ انتخابی هوشمندانه از ژوان کالا ✨
+let intro='✨ انتخابی هوشمندانه و باکیفیت از ژوان کالا ✨';
+if(style==='sales') intro='🔥 برای یک خرید مطمئن، ژوان کالا همراه شماست!';
+if(style==='short') intro='🌟 کیفیت و انتخاب مطمئن با ژوان کالا';
 
-🏡 ${product}
-${model ? '🔹 مدل: '+model : ''}
-${size ? '📏 ظرفیت یا سایز: '+size : ''}
+let text=intro+'\n\n';
+text+='🏡 '+product+'\n';
+if(model) text+='🔹 مدل: '+model+'\n';
+if(size) text+='📏 سایز یا ظرفیت: '+size+'\n';
 
-🌟 مشخصات محصول:
-${features || 'برای دریافت اطلاعات دقیق محصول با ما تماس بگیرید.'}
+if(features) text+='\n🌟 مشخصات محصول:\n'+features+'\n';
+else text+='\n🌟 برای دریافت مشخصات و راهنمای انتخاب با ما تماس بگیرید.\n';
 
-${price ? '💰 قیمت: '+price : '💬 برای اطلاع از قیمت روز با ما در ارتباط باشید.'}
+if(price) text+='\n💰 قیمت: '+price+'\n';
+else text+='\n💬 برای اطلاع از قیمت روز با ما در ارتباط باشید.\n';
 
-✅ مشاوره پیش از خرید
-✅ ارسال به سراسر ایران
-✅ فروش مستقیم از ژوان کالا
+text+='\n✅ مشاوره پیش از خرید\n';
+text+='✅ ارسال به سراسر ایران\n';
+text+='✅ فروش مستقیم از ژوان کالا\n';
+text+='\n📞 مشاوره و سفارش: 09185148511\n';
+text+='🌐 وب‌سایت: https://jowankala.com\n';
+if(link) text+='🔗 لینک محصول: '+link+'\n';
 
-📞 مشاوره و سفارش: 09185148511
-🌐 وب‌سایت: https://jowankala.com
-${link ? '🔗 لینک محصول: '+link : ''}
-
-ژوان کالا | JOWANKALA
-
-#ژوان_کالا #لوازم_خانگی #خرید_لوازم_خانگی #بانه #JOWANKALA`;
+if(platform==='instagram'){
+text+='\n✨ ژوان کالا | JOWANKALA\n\n';
+text+='#ژوان_کالا #لوازم_خانگی #خرید_لوازم_خانگی #بانه #JOWANKALA';
+}
+else if(platform==='telegram'){
+text+='\n\nژوان کالا | JOWANKALA\n';
+text+='📲 کانال رسمی: https://t.me/jowankala';
+}
+else if(platform==='eitaa'){
+text+='\n\nژوان کالا | JOWANKALA\n';
+text+='📲 کانال ایتا: https://eitaa.com/jowankala';
+}
+else if(platform==='bale'){
+text+='\n\nژوان کالا | JOWANKALA\n';
+text+='📲 کانال بله: https://ble.ir/jowankala';
+}
+else if(platform==='rubika'){
+text+='\n\nژوان کالا | JOWANKALA\n';
+text+='📲 کانال روبیکا: https://rubika.ir/jowankala';
+}
 
 document.getElementById('output').textContent=text;
 }
+
 function copyText(){
 const text=document.getElementById('output').textContent;
+if(!text || text.includes('اطلاعات محصول را وارد کنید')){
+alert('ابتدا متن تبلیغاتی تولید کنید');return;
+}
+if(navigator.clipboard && window.isSecureContext){
 navigator.clipboard.writeText(text).then(()=>alert('متن کپی شد'));
+}else{
+const area=document.createElement('textarea');
+area.value=text;
+document.body.appendChild(area);
+area.select();
+document.execCommand('copy');
+area.remove();
+alert('متن کپی شد');
+}
+}
+
+function clearForm(){
+['product','model','size','features','price','link'].forEach(id=>{
+document.getElementById(id).value='';
+});
+document.getElementById('output').textContent='اطلاعات محصول را وارد کنید و دکمه تولید را بزنید.';
 }
 </script>
+
 </body>
 </html>
