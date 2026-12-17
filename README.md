@@ -1,4 +1,4 @@
-# JOWANKALA-AGENT# 🤖 JOWANKALA AGENT
+# 🤖 JOWANKALA AGENT
 
 ## دستیار هوشمند کسب‌وکار ژوان کالا
 
