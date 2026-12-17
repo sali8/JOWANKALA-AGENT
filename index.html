@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دستیار هوشمند ژوان کالا</title>
+<style>
+body{font-family:Tahoma,sans-serif;background:#111;color:#fff;padding:20px;max-width:750px;margin:auto}
+h1{color:#d6b36a;text-align:center}
+input,textarea,button{box-sizing:border-box;width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #555;font-family:Tahoma}
+input,textarea{background:#222;color:white}
+button{background:#b9954c;color:#111;font-weight:bold;cursor:pointer}
+#output{background:#202020;white-space:pre-wrap;min-height:180px;padding:15px;border-radius:8px;line-height:2}
+</style>
+</head>
+<body>
+<h1>🤖 دستیار هوشمند ژوان کالا</h1>
+<p style="text-align:center">تولید کپشن و تبلیغات لوازم خانگی</p>
+
+<input id="product" placeholder="نام محصول؛ مثال: تلویزیون ال‌جی">
+<input id="model" placeholder="مدل دقیق محصول">
+<input id="size" placeholder="سایز یا ظرفیت؛ مثال: ۶۵ اینچ">
+<textarea id="features" placeholder="مشخصات واقعی محصول را وارد کنید"></textarea>
+<input id="price" placeholder="قیمت (اختیاری)">
+<input id="link" placeholder="لینک محصول در سایت (اختیاری)">
+
+<button onclick="generate()">✨ تولید کپشن تبلیغاتی</button>
+
+<h3>متن آماده انتشار:</h3>
+<div id="output">مشخصات محصول را وارد کنید و دکمه تولید کپشن را بزنید.</div>
+<button onclick="copyText()">📋 کپی متن</button>
+
+<script>
+function generate(){
+const product=document.getElementById('product').value.trim();
+const model=document.getElementById('model').value.trim();
+const size=document.getElementById('size').value.trim();
+const features=document.getElementById('features').value.trim();
+const price=document.getElementById('price').value.trim();
+const link=document.getElementById('link').value.trim();
+
+if(!product){alert('نام محصول را وارد کنید');return;}
+
+let text=`✨ انتخابی هوشمندانه از ژوان کالا ✨
+
+🏡 ${product}
+${model ? '🔹 مدل: '+model : ''}
+${size ? '📏 ظرفیت یا سایز: '+size : ''}
+
+🌟 مشخصات محصول:
+${features || 'برای دریافت اطلاعات دقیق محصول با ما تماس بگیرید.'}
+
+${price ? '💰 قیمت: '+price : '💬 برای اطلاع از قیمت روز با ما در ارتباط باشید.'}
+
+✅ مشاوره پیش از خرید
+✅ ارسال به سراسر ایران
+✅ فروش مستقیم از ژوان کالا
+
+📞 مشاوره و سفارش: 09185148511
+🌐 وب‌سایت: https://jowankala.com
+${link ? '🔗 لینک محصول: '+link : ''}
+
+ژوان کالا | JOWANKALA
+
+#ژوان_کالا #لوازم_خانگی #خرید_لوازم_خانگی #بانه #JOWANKALA`;
+
+document.getElementById('output').textContent=text;
+}
+function copyText(){
+const text=document.getElementById('output').textContent;
+navigator.clipboard.writeText(text).then(()=>alert('متن کپی شد'));
+}
+</script>
+</body>
+</html>
